@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lista de avisos — BeWarn</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin="" />
+
+  <!-- app styles -->
+  <link rel="stylesheet" href="CSS/styles.css" />
+  <link rel="stylesheet" href="CSS/map.css" />
+    <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Site script -->
+  <script src="JS/script.js" defer></script>
+</head>
+<body class="page">
+
+  <nav>
+    <a class="nav-logo" href="index.html"><img src="assets/bewarn-logo.png" alt="BeWarn logo" /></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="index.html#features">Funcionalidades</a></li>
+      <li><a href="helper.html">Tornar-se Helper</a></li>
+      <li><a href="warn.html">Reportar</a></li>
+    </ul>
+    <a id="makeAccountBtn" class="btn-nav" href="./signup.html">Criar conta</a>
+  </nav>
+
+  <main class="page" style="margin-top: 77px;">
+    <aside class="left-panel" aria-hidden="false">
+      <div class="panel-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Comunidade</span>
+      </div>
+
+      <h1 class="panel-title">Avisos ativos</h1>
+      <p class="panel-desc">
+        Consulta todos os avisos e perigos reportados em tempo real. Filtra por nível de gravidade para focar no mais importante.
+      </p>
+
+      <div class="feature-list" aria-hidden="true">
+        <div class="feature-item">
+          <div class="feature-icon">🚨</div>
+          <div class="feature-text">
+            <p><strong>Crítico</strong></p>
+            <p>Ação imediata necessária</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚠️</div>
+          <div class="feature-text">
+            <p><strong>Alto</strong></p>
+            <p>Nível de risco significativo</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⏱️</div>
+          <div class="feature-text">
+            <p><strong>Médio</strong></p>
+            <p>Monitorizar de perto</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">ℹ️</div>
+          <div class="feature-text">
+            <p><strong>Baixo</strong></p>
+            <p>Informativo</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="right-panel">
+      <div class="form-card">
+        <div class="warnings-header">
+          <div class="level-guide" aria-label="Guia dos níveis de aviso">
+            <div class="level-guide-item critical"><strong>Crítico</strong><span>Perigo imediato, ação urgente necessária.</span></div>
+            <div class="level-guide-item high"><strong>Alto</strong><span>Risco sério, responder assim que possível.</span></div>
+            <div class="level-guide-item medium"><strong>Médio</strong><span>Risco moderado, monitorizar e manter atenção.</span></div>
+            <div class="level-guide-item low"><strong>Baixo</strong><span>Situação informativa ou de baixo impacto.</span></div>
+          </div>
+          <div class="filter-controls">
+            <label for="levelFilter">Filtrar por nível:</label>
+            <select id="levelFilter">
+              <option value="">Todos os níveis</option>
+              <option value="1">Crítico</option>
+              <option value="2">Alto</option>
+              <option value="3">Médio</option>
+              <option value="4">Baixo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="warnings-board">
+          <div class="warnings-list" id="warningsList">
+            <p class="loading">A carregar avisos...</p>
+          </div>
+          <div class="warnings-overview-map-wrap">
+            <div class="map-panel">
+              <div class="map-panel-header">
+                <h3>Continente</h3>
+              </div>
+              <div id="warningsOverviewMap" class="warnings-overview-map"></div>
+            </div>
+            <div class="map-panel">
+              <div class="map-panel-header">
+                <h3>Ilhas</h3>
+              </div>
+              <div id="warningsIslandsMap" class="warnings-overview-map warnings-islands-map"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="warningDetailModal" class="warning-detail-modal" style="display:none;">
+    <div class="warning-detail-overlay"></div>
+    <div class="warning-detail-content">
+      <div class="warning-detail-header">
+        <h2 id="warningDetailTitle">Detalhes do aviso</h2>
+        <button id="closeWarningDetail" class="warning-detail-close" type="button">x</button>
+      </div>
+      <div id="warningDetailBody"></div>
+      <div id="warningDetailMap" class="warning-detail-map"></div>
+    </div>
+  </div>
+
+  <!-- Supabase UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+  
+  <!-- BD connection -->
+  <script src="JS/bdconnection.js" defer></script>
+  
+  <!-- Avisos list handler -->
+  <script src="JS/map.js" defer></script>
+</body>
+</html>

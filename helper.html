@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tornar-se Helper — BeWarn</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="CSS/styles.css" />
+    <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Site script -->
+  <script src="JS/script.js" defer></script>
+</head>
+<body class="signup-page">
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <img src="assets/bewarn-logo.png" alt="BeWarn logo" />
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="index.html#features">Funcionalidades</a></li>
+      <li><a href="index.html#ratings">Avaliações</a></li>
+      <li><a href="index.html#faqs">Perguntas</a></li>
+      <li><a href="about.html">Sobre</a></li>
+      <li><a href="helper.html" class="nav-link active">Tornar-se Helper</a></li>
+      <li><a href="warn.html" class="btn-secondary" style="padding:8px 14px; font-size:0.85rem;">Reportar</a></li>
+    </ul>
+
+    <a id="makeAccountBtn" class="btn-nav" href="./signup.html">Criar conta</a>
+  </nav>
+
+  <main class="page" style="margin-top:77px;">
+    <aside class="left-panel" aria-hidden="false">
+      <div class="panel-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Comunidade</span>
+      </div>
+
+      <h1 class="panel-title">Tornar-se Helper</h1>
+      <p class="panel-desc">
+        Helpers assist by validating and managing local hazard reports in their
+        region. You will review incoming reports, confirm locations when possible,
+        and help forward verified incidents to responders or flag false positives.
+        This role is limited to moderation and coordination — you will not be dispatched.
+      </p>
+
+      <div class="feature-list" aria-hidden="true">
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">
+            <strong>Moderar reportes</strong>
+            <p>Revê perigos submetidos e marca os reportes verificados.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">📍</div>
+          <div class="feature-text">
+            <strong>Conhecimento local</strong>
+            <p>Dá contexto sobre áreas afetadas e provável gravidade.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🔔</div>
+          <div class="feature-text">
+            <strong>Coordenar</strong>
+            <p>Ajuda a encaminhar perigos confirmados para os canais certos.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="right-panel">
+      <div class="form-card" role="form" aria-labelledby="helperFormTitle">
+        <div class="form-header">
+          <h2 id="helperFormTitle">Candidatura a helper</h2>
+          <p>Preenche o formulário abaixo para te candidatares. Anexa prova, foto ou documento, se tiveres.</p>
+        </div>
+
+        <form id="helperForm" enctype="multipart/form-data" novalidate>
+          <div class="field">
+            <label for="fullname">Nome completo</label>
+            <input id="fullname" name="name" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+
+          <div class="field">
+            <label for="region">Região</label>
+            <select id="region" name="region" required>
+              <option value="">Carregando regiões…</option>
+            </select>
+          </div>
+
+          <div class="field" id="otherRegiãoField" style="display:none;">
+            <label for="otherRegião">Especifique outra região</label>
+            <input id="otherRegião" name="otherRegião" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="motivation">Motivação</label>
+            <textarea id="motivation" name="motivation" rows="5" required></textarea>
+          </div>
+
+          <div class="field terms-row">
+          </div>
+
+          <button type="submit" class="btn-submit">Enviar candidatura</button>
+
+          <p class="signin-link" style="margin-top:12px;">
+            Já és helper? <a href="signup.html">Entrar</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Supabase UMD + ligação ao projecto + handler do helper -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  <script src="JS/bdconnection.js" defer></script>
+  <script src="JS/helper.js" defer></script>
+</body>
+</html>

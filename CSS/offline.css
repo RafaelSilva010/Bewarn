@@ -1,0 +1,368 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --amber: #f5a623;
+  --amber-dim: rgba(245, 166, 35, 0.15);
+  --white: #f5f0e8;
+  --muted: #444;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ── BACKGROUND GLOW ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse at center,
+    rgba(245, 166, 35, 0.06) 0%,
+    rgba(180, 100, 10, 0.03) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NOISE GRAIN ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── CONTAINER ── */
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  animation: fadeUp 0.8s ease both;
+}
+
+/* ── LOGO ── */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 52px;
+  opacity: 0.5;
+}
+
+/* ── SIGNAL ICON ── */
+.signal-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 40px;
+}
+
+.signal-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 166, 35, 0.15);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.ring-1 { width: 120px; height: 120px; animation-delay: 0s; }
+.ring-2 { width: 88px;  height: 88px;  animation-delay: 0.4s; }
+.ring-3 { width: 58px;  height: 58px;  animation-delay: 0.8s; }
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(1.04); }
+}
+
+.signal-icon {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  background: rgba(245, 166, 35, 0.08);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber);
+}
+
+/* ── WIFI BARS ── */
+.wifi {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+}
+
+.wifi-bar {
+  width: 5px;
+  border-radius: 2px;
+  background: var(--amber);
+  opacity: 0.2;
+  animation: wifiFlicker 2.4s ease-in-out infinite;
+}
+
+.wifi-bar:nth-child(1) { height: 8px;  animation-delay: 0s; }
+.wifi-bar:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+.wifi-bar:nth-child(3) { height: 18px; animation-delay: 0.4s; }
+.wifi-bar:nth-child(4) { height: 22px; animation-delay: 0.6s; }
+
+@keyframes wifiFlicker {
+  0%, 100% { opacity: 0.15; }
+  30%       { opacity: 0.7; }
+  60%       { opacity: 0.15; }
+}
+
+/* ── SLASH ── */
+.slash {
+  position: absolute;
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, #f07070, transparent);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: slashGlow 2s ease-in-out infinite;
+}
+
+@keyframes slashGlow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; box-shadow: 0 0 8px rgba(240, 112, 112, 0.5); }
+}
+
+/* ── STATUS BADGE ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(240, 112, 112, 0.08);
+  border: 1px solid rgba(240, 112, 112, 0.2);
+  border-radius: 999px;
+  padding: 5px 14px 5px 8px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f07070;
+  animation: dotBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.status-badge span {
+  font-size: 0.75rem;
+  color: #f07070;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── HEADING ── */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 16px;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--amber);
+}
+
+/* ── SUB ── */
+p.sub {
+  font-size: 0.95rem;
+  color: #555;
+  max-width: 380px;
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 40px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+/* ── ACTIONS ── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.7s 0.28s ease both;
+}
+
+.btn-retry {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--amber);
+  color: #0a0a0a;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+  box-shadow: 0 4px 24px rgba(245, 166, 35, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-retry:hover {
+  background: #ffc03a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(245, 166, 35, 0.42);
+}
+
+.btn-retry:active {
+  transform: translateY(0);
+}
+
+.btn-retry svg {
+  transition: transform 0.4s ease;
+}
+
+.btn-retry:hover svg {
+  transform: rotate(180deg);
+}
+
+.btn-retry.loading svg {
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-back {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: border-color 0.2s, color 0.2s;
+  text-decoration: none;
+}
+
+.btn-back:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+/* ── TIPS ── */
+.tips {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUp 0.7s 0.38s ease both;
+}
+
+.tips-label {
+  font-size: 0.7rem;
+  color: #2e2e2e;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tips-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tip {
+  font-size: 0.78rem;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 9px;
+  padding: 7px 14px;
+  font-weight: 400;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tip:hover {
+  color: #666;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .actions { flex-direction: column; width: 100%; }
+  .btn-retry, .btn-back { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,282 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeWarn — Antecipa todos os riscos</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="CSS/styles.css" />
+    <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Site script -->
+  <script src="JS/script.js" defer></script>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="userNav">
+    <a class="nav-logo" href="index.html"><img src="assets/bewarn-logo.png" alt="BeWarn logo" /></a>
+    <ul class="nav-links">
+      <li id="homeNav"><a href="index.html">Início</a></li>
+      <li id="featuresNav"><a href="index.html#features">Funcionalidades</a></li>
+      <li id="faqsNav"><a href="faqs.html">Perguntas</a></li>
+      <li id="aboutNav"><a href="about.html">Sobre</a></li>
+      <li id="reportNav"><a href="warn.html">Reportar</a></li>
+      <li id="warningsNav"><a href="map.html">Avisos</a></li>
+      <li id="helperNav"><a href="helper.html">Tornar-se Helper</a></li>
+      <li id="profileNav"><a href="profile.html">Perfil</a></li>
+    </ul>
+    <a id="makeAccountBtn" class="btn-nav" href="./signup.html">Criar conta</a>
+  </nav>
+
+  <!-- ── ADMIN NAVBAR ── -->
+  <nav id="adminNav" style="display:none;">
+    <a class="nav-logo" href="backoffice.html"><img src="assets/bewarn-logo.png" alt="BeWarn logo" /></a>
+    <ul class="nav-links">
+      <li><a href="backoffice.html">Backoffice</a></li>
+    </ul>
+    <a id="adminSairBtn" class="btn-nav" href="#">Sair</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+
+    <div class="hero-badge">
+      <span class="tag">Segurança</span>
+      <span>Inteligência de risco</span>
+    </div>
+
+    <h1 class="hero-title">
+      Antecipa todos os<br /><em>riscos e avisos</em>
+    </h1>
+
+    <p class="hero-sub">
+     Análise inteligente de dados e insights proativos
+     para manter suas operações seguras e bem informadas.
+    </p>
+
+    <div class="hero-ctas">
+      <a class="btn-primary" href="signup.html">Criar conta</a>
+      <a class="btn-secondary" href="#features">Ver funcionalidades</a>
+    </div>
+
+  </section>
+  
+  <!-- ── FEATURES ── -->
+  <section class="features" id="features">
+
+    <div class="features-header">
+      <div class="section-badge">
+        <span class="tag">Funcionalidades</span>
+        <span>O que a BeWarn oferece</span>
+      </div>
+      <h2 class="section-title">
+        Todas as ferramentas necessárias<br /><em>para te manteres protegido</em>
+      </h2>
+      <p class="section-sub">
+        From real-time threat detection to predictive analytics, BeWarn gives
+        your team a unified layer of intelligence across all risk vectors.
+      </p>
+    </div>
+
+    <!-- MAIN FEATURE (large card) -->
+    <div class="features-grid">
+
+      <div class="feat-card feat-card--main">
+        <div class="feat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <h3>Alertas em tempo real</h3>
+        <p>Notificações imediatas quando um risco é reportado, para que a resposta seja mais rápida.</p>
+        <div class="feat-stat">
+          <span class="stat-value">&#60;200ms</span>
+          <span class="stat-label">tempo médio de entrega do alerta</span>
+        </div>
+        <div class="feat-visual-bars">
+          <div class="bar" style="--h:40%;--d:0s"></div>
+          <div class="bar" style="--h:65%;--d:.08s"></div>
+          <div class="bar" style="--h:50%;--d:.16s"></div>
+          <div class="bar" style="--h:80%;--d:.24s"></div>
+          <div class="bar bar--alert" style="--h:95%;--d:.32s"></div>
+          <div class="bar" style="--h:45%;--d:.40s"></div>
+          <div class="bar" style="--h:30%;--d:.48s"></div>
+          <div class="bar" style="--h:55%;--d:.56s"></div>
+          <div class="bar" style="--h:70%;--d:.64s"></div>
+          <div class="bar bar--alert" style="--h:100%;--d:.72s"></div>
+          <div class="bar" style="--h:60%;--d:.80s"></div>
+          <div class="bar" style="--h:42%;--d:.88s"></div>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+        <h3>Análise inteligente de dados</h3>
+        <p>A análise inteligente transforma informação dispersa em sinais úteis para identificar perigos antes que piorem.</p>
+        <div class="feat-pill-row">
+          <span class="pill pill--green">Risco baixo</span>
+          <span class="pill pill--amber">Elevado</span>
+          <span class="pill pill--red">Crítico</span>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Monitorização proativa</h3>
+        <p>Monitorização contínua dos indicadores importantes para que a equipa se foque no que realmente importa.</p>
+        <div class="feat-uptime">
+          <div class="uptime-dots">
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--off"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+            <span class="dot dot--on"></span><span class="dot dot--on"></span>
+          </div>
+          <span class="uptime-label">99,8% de disponibilidade nos últimos 30 dias</span>
+        </div>
+      </div>
+
+      <div class="feat-card feat-card--wide">
+        <div class="feat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Previsão inteligente de risco</h3>
+        <p>
+          Go beyond reactive monitoring. BeWarn's forecasting engine models your
+          operational environment and surfaces emerging risks days — or weeks —
+          before they become incidents.
+        </p>
+        <div class="feat-forecast">
+          <div class="forecast-track">
+            <div class="forecast-labels">
+              <span>Hoje</span><span>+7d</span><span>+14d</span><span>+21d</span><span>+30d</span>
+            </div>
+            <div class="forecast-line">
+              <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="fgr" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f5a623" stop-opacity="0.9"/>
+                    <stop offset="55%" stop-color="#f5a623" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#f5a623" stop-opacity="0.25"/>
+                  </linearGradient>
+                  <linearGradient id="fga" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f5a623" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 55 C40 52 80 48 120 45 C160 42 200 38 240 35 C280 32 320 40 360 50 L400 55" fill="none" stroke="url(#fgr)" stroke-width="2.5"/>
+                <path d="M0 55 C40 52 80 48 120 45 C160 42 200 38 240 35 C280 32 320 40 360 50 L400 55 L400 80 L0 80 Z" fill="url(#fga)"/>
+                <line x1="240" y1="0" x2="240" y2="80" stroke="rgba(245,166,35,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="240" cy="35" r="4" fill="#f5a623"/>
+                <text x="245" y="28" fill="#f5a623" font-size="9" font-family="sans-serif">Pico de risco previsto</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <h3>Integração de várias fontes</h3>
+        <p>Liga a BeWarn às ferramentas que já usas, como sensores, APIs ou sistemas internos.</p>
+        <div class="feat-integrations">
+          <span>ERP</span><span>SIEM</span><span>IoT</span><span>API</span><span>Cloud</span><span>+40</span>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>Colaboração em equipa</h3>
+        <p>Painéis por função e histórico de incidentes ajudam todos a acompanhar o que aconteceu e o que falta fazer.</p>
+        <div class="feat-avatars">
+          <div class="avatar" style="--c:#f5a623">JD</div>
+          <div class="avatar" style="--c:#e07020">SR</div>
+          <div class="avatar" style="--c:#c45000">MK</div>
+          <div class="avatar" style="--c:#7a3000">+8</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM TAGLINE -->
+    <div class="features-footer">
+      <p>Usado por equipas de segurança em <em>42 países</em>, da infraestrutura crítica aos serviços financeiros.</p>
+      <a class="btn-primary" href="signup.html">Criar conta</a>
+    </div>
+
+  </section>
+
+  <!-- ── LOGIN MODAL ── -->
+  <div id="loginModal" class="modal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Login de administrador</h2>
+        <button class="modal-close" id="closeLoginModal">✕</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" required placeholder="Admin@bewarn.pt" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Palavra-passe</label>
+          <input id="loginPassword" type="password" required placeholder="1234" />
+        </div>
+        <div style="display:flex; gap:12px; margin-top:16px;">
+          <button type="submit" class="btn-primary">Entrar</button>
+          <button type="button" class="btn-secondary" id="cancelLogin">Cancelar</button>
+        </div>
+        <p id="loginError" style="color:#dc2626; margin-top:12px; font-size:0.9rem;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Supabase UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  
+  <!-- BD connection -->
+  <script src="JS/bdconnection.js" defer></script>
+  
+</body>
+</html>

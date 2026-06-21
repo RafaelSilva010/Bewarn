@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeWarn — Perguntas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="CSS/styles.css" />
+    <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Site script -->
+  <script src="JS/script.js" defer></script>
+</head>
+<body>
+
+  <!-- NAVBAR (igual às outras páginas) -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <img src="assets/bewarn-logo.png" alt="BeWarn logo" />
+      <span>BeWarn</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="index.html#features">Funcionalidades</a></li>
+      <li><a href="index.html#ratings">Avaliações</a></li>
+      <li><a href="faqs.html" class="active">Perguntas</a></li>
+      <li><a href="about.html">Sobre</a></li>
+      <li><a href="helper.html">Tornar-se Helper</a></li>
+    </ul>
+
+    <a id="makeAccountBtn" class="btn-nav" href="./signup.html">Criar conta</a>
+  </nav>
+
+  <!-- PAGE -->
+  <main class="page" style="margin-top:77px; max-width:900px;">
+
+    <!-- HEADER -->
+    <div style="margin-bottom:40px;">
+      <div class="panel-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Ajuda</span>
+      </div>
+
+      <h1 class="panel-title">Perguntas frequentes</h1>
+      <p class="panel-desc">
+        Tudo o que precisas de saber sobre a BeWarn, como funciona e como te pode ajudar a estar em segurança.
+      </p>
+    </div>
+
+    <!-- FAQ LIST -->
+    <div class="faq-container">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What is BeWarn?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          BeWarn is a platform that provides real-time hazard alerts and community-driven reports to help people stay safe and informed.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How do reports get verified?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Reportars are reviewed by community helpers who validate information, confirm locations, and filter out false alerts.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Qualquer pessoa pode tornar-se helper?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. You can apply through the "Tornar-se Helper" page. Applications are reviewed before approval.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Is BeWarn free to use?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Sim, as funcionalidades principais da BeWarn são gratuitas para os utilizadores.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What kind of alerts will I receive?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Recebes avisos sobre perigos como riscos meteorológicos, incidentes e reportes da comunidade na tua zona.
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

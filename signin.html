@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrar — BeWarn</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="CSS/styles.css" />
+    <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Site script -->
+  <script src="JS/script.js" defer></script>
+  <style>
+    .signin-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%);
+    }
+
+    .signin-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .signin-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .signin-header h1 {
+      font-size: 2rem;
+      margin: 0 0 0.5rem;
+      font-family: var(--font-display);
+    }
+
+    .signin-header p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .signin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field label {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .field input {
+      padding: 0.875rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .field input:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--amber);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .field input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .signin-submit {
+      padding: 0.875rem;
+      background: var(--amber);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .signin-submit:hover {
+      background: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .signin-error {
+      color: #dc2626;
+      font-size: 0.9rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .signin-footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .signin-footer a {
+      color: var(--amber);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .signin-footer a:hover {
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signin-container">
+    <div class="signin-card">
+      <div class="signin-header">
+        <h1>BeWarn</h1>
+        <p>Login de administrador</p>
+      </div>
+
+      <form id="signinForm" class="signin-form" novalidate>
+        <div class="field">
+          <label for="signinEmail">Email</label>
+          <input 
+            id="signinEmail" 
+            type="email" 
+            required 
+            placeholder="Admin@bewarn.pt"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field">
+          <label for="signinPassword">Palavra-passe</label>
+          <input 
+            id="signinPassword" 
+            type="password" 
+            required 
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <div id="signinError" class="signin-error"></div>
+
+        <button type="submit" class="signin-submit">Entrar</button>
+      </form>
+
+      <div class="signin-footer">
+        Credenciais de demonstração: <strong>Admin@bewarn.pt</strong> / <strong>1234</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Supabase UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  
+  <!-- BD connection -->
+  <script src="JS/bdconnection.js" defer></script>
+  
+  <!-- Signin handler -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const signinForm = document.getElementById('signinForm');
+      const signinError = document.getElementById('signinError');
+
+      // Verifica if already logged in
+      if (window.isUserLoggedIn && window.isUserLoggedIn()) {
+        const user = window.getUserFromStorage ? window.getUserFromStorage() : null;
+        const status = Number(user?.id_status);
+        window.location.href = user && user.role === 'admin'
+          ? 'backoffice.html'
+          : (status === 1 || status === 2 ? 'map.html' : 'index.html');
+        return;
+      }
+
+      signinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('signinEmail').value.trim();
+        const password = document.getElementById('signinPassword').value.trim();
+
+        if (!email || !password) {
+          signinError.textContent = 'Por favor preencha todos os campos.';
+          return;
+        }
+
+        console.debug('[signin] attempting login for', email);
+
+        // Try admin login first
+        if (window.loginUser) {
+          const adminResult = window.loginUser(email, password);
+          if (adminResult.success) {
+            console.debug('[signin] admin login successful');
+            signinError.textContent = '';
+            window.location.href = 'backoffice.html';
+            return;
+          }
+        }
+
+        // Try user login from database
+        if (window.loginUserFromDb) {
+          console.debug('[signin] trying user login from db');
+          const userResult = await window.loginUserFromDb(email, password);
+          if (userResult.success) {
+            console.debug('[signin] user login successful');
+            signinError.textContent = '';
+            const status = Number(userResult.user?.id_status);
+            window.location.href = status === 1 || status === 2 ? 'map.html' : 'index.html';
+            return;
+          } else {
+            console.warn('[signin] user login failed', userResult.error);
+            signinError.textContent = userResult.error;
+          }
+        } else {
+          console.error('[signin] loginUserFromDb not available');
+          signinError.textContent = 'Erro: função de login não disponível';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

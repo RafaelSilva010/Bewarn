@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil — BeWarn</title>
+  <link rel="stylesheet" href="CSS/styles.css" />
+  <link rel="stylesheet" href="CSS/backoffice.css" />
+</head>
+<body class="page">
+
+  <nav>
+    <a class="nav-logo" href="index.html"><img src="assets/bewarn-logo.png" alt="BeWarn logo" /></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="map.html">Avisos</a></li>
+      <li id="helperNav"><a href="helper.html">Tornar-se Helper</a></li>
+      <li id="adminNav" style="display:none;"><a href="backoffice.html">Painel admin</a></li>
+      <li id="profileNav"><a href="profile.html">Perfil</a></li>
+    </ul>
+    <a id="makeAccountBtn" class="btn-nav" href="./signin.html">Entrar</a>
+  </nav>
+
+  <main class="page" style="margin-top: 77px;">
+    <aside class="left-panel">
+      <div class="panel-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Conta</span>
+      </div>
+
+      <h1 class="panel-title">My Perfil</h1>
+      <p class="panel-desc">Informação da conta e opções de sessão.</p>
+    </aside>
+
+    <section class="right-panel">
+      <div class="form-card" style="max-width:800px;">
+        <div id="profileArea">
+          <p class="loading">A carregar perfil...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  <script src="JS/bdconnection.js" defer></script>
+  <script src="JS/script.js" defer></script>
+  <!-- Site script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const area = document.getElementById('profileArea');
+
+      // ensure auth helpers available
+      if (typeof window.isUserLoggedIn === 'undefined' || typeof window.getUserFromStorage === 'undefined') {
+        area.innerHTML = '<p class="error">Auth não disponível. Recarregue a página.</p>';
+        return;
+      }
+
+      const user = window.getUserFromStorage();
+      if (!user) {
+        area.innerHTML = `
+          <h2>Não autenticado</h2>
+          <p>Precisa de iniciar sessão para ver o perfil.</p>
+          <div style="margin-top:16px;">
+            <a class="btn-primary" href="signin.html">Entrar</a>
+            <a class="btn-secondary" href="index.html">Voltar</a>
+          </div>
+        `;
+        return;
+      }
+
+      const displayNome = (user.first_name || user.last_name) ? `${user.first_name || ''} ${user.last_name || ''}`.trim() : user.email;
+
+      area.innerHTML = `
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="min-width:220px">
+            <div style="width:160px;height:160px;border-radius:12px;background:linear-gradient(180deg,#111,#222);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;">
+              ${ (displayNome[0] || 'U').toUpperCase() }
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:260px;">
+            <h2 style="margin:0 0 8px;">${displayNome}</h2>
+            <p style="margin:0 0 8px;color:var(--muted)"><strong>Email:</strong> ${user.email}</p>
+            <p style="margin:0 0 8px;color:var(--muted)"><strong>Organização:</strong> ${user.org || 'N/A'}</p>
+            <p style="margin:0 0 8px;color:var(--muted)"><strong>Função:</strong> ${user.role || 'Membro'}</p>
+            <p style="margin:0 0 8px;color:var(--muted)"><strong>Sessão iniciada em:</strong> ${new Date(user.loginTime || Date.now()).toLocaleString()}</p>
+
+            <div style="margin-top:16px;display:flex;gap:12px;">
+              <button id="logoutBtn" class="btn-secondary">Sair</button>
+              <button id="editPerfilBtn" class="btn-primary" type="button">Editarar conta</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="editPerfilForm" style="display:none;margin-top:24px;" novalidate>
+          <div class="field">
+            <label for="editFirstName">Primeiro nome</label>
+            <input id="editFirstName" type="text" required value="${user.first_name || ''}" />
+          </div>
+          <div class="field">
+            <label for="editLastName">Último nome</label>
+            <input id="editLastName" type="text" required value="${user.last_name || ''}" />
+          </div>
+          <div class="field">
+            <label for="editEmail">Email</label>
+            <input id="editEmail" type="email" required value="${user.email || ''}" />
+          </div>
+          <div class="field">
+            <label for="editOrg">Organização</label>
+            <input id="editOrg" type="text" value="${user.org || ''}" />
+          </div>
+          <div style="margin-top:16px;display:flex;gap:12px;">
+            <button class="btn-primary" type="submit">Guardar alterações</button>
+            <button id="cancelEditarPerfilBtn" class="btn-secondary" type="button">Cancelarar</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.logoutWithConfirmation) {
+          window.logoutWithConfirmation('index.html');
+        }
+      });
+
+      const editPerfilForm = document.getElementById('editPerfilForm');
+      document.getElementById('editPerfilBtn').addEventListener('click', () => {
+        editPerfilForm.style.display = 'block';
+      });
+
+      document.getElementById('cancelEditarPerfilBtn').addEventListener('click', () => {
+        editPerfilForm.style.display = 'none';
+      });
+
+      editPerfilForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!editPerfilForm.checkValidity()) {
+          editPerfilForm.reportValidity();
+          return;
+        }
+
+        if (!window.bd || typeof window.bd.updateUser !== 'function') {
+          alert('Ligação à base de dados indisponível.');
+          return;
+        }
+
+        const updatedUser = {
+          first_name: document.getElementById('editFirstName').value.trim(),
+          last_name: document.getElementById('editLastName').value.trim(),
+          email: document.getElementById('editEmail').value.trim(),
+          org: document.getElementById('editOrg').value.trim()
+        };
+
+        try {
+          const savedUser = await window.bd.updateUser(user.id, updatedUser);
+          localStorage.setItem('bewarn_user', JSON.stringify({
+            ...user,
+            ...savedUser
+          }));
+          alert('Conta atualizada com sucesso.');
+          window.location.reload();
+        } catch (err) {
+          console.error('[profile] update error', err);
+          alert('Erro ao atualizar conta.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

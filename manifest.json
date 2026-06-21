@@ -1,0 +1,30 @@
+{
+  "name": "BeWarn - Stay Ahead of Every Risk",
+  "short_name": "BeWarn",
+  "description": "Real-time alerts, smart data analysis, and proactive insights to keep your operations safe and informed.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f5a623",
+  "lang": "en",
+  "scope": "./",
+  "icons": [],
+  "screenshots": [],
+  "categories": ["productivity", "utilities", "business"],
+  "shortcuts": [
+    {
+      "name": "Sign Up",
+      "short_name": "Sign Up",
+      "description": "Create a new BeWarn account",
+      "url": "./signup.html"
+    },
+    {
+      "name": "Warnings",
+      "short_name": "Warnings",
+      "description": "Go to the active warnings page",
+      "url": "./map.html"
+    }
+  ],
+  "prefer_related_applications": false
+}

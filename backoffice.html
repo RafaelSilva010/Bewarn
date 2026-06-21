@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Backoffice — BeWarn</title>
+  <link rel="stylesheet" href="CSS/styles.css" />
+  <link rel="stylesheet" href="CSS/backoffice.css" />
+</head>
+<body class="page">
+
+  <nav>
+    <a class="nav-logo" href="index.html"><img src="assets/bewarn-logo.png" alt="BeWarn logo" /></a>
+    <a id="makeAccountBtn" class="btn-nav" href="./signin.html">Entrar</a>
+  </nav>
+
+  <main class="page" style="margin-top: 77px;">
+    <aside class="left-panel" aria-hidden="false">
+      <div class="panel-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Admin</span>
+      </div>
+
+      <h1 class="panel-title">Backoffice</h1>
+      <p class="panel-desc">
+        Gere reportes, avisos e utilizadores. Edita ou apaga entradas para manter os dados corretos.
+      </p>
+
+      <div class="feature-list" aria-hidden="true">
+        <div class="feature-item">
+          <div class="feature-icon">✏️</div>
+          <div class="feature-text">
+            <p><strong>Editar</strong></p>
+            <p>Atualizar detalhes dos avisos</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👥</div>
+          <div class="feature-text">
+            <p><strong>Utilizadores</strong></p>
+            <p>Gerir estado dos utilizadores</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <div class="feature-text">
+            <p><strong>Filtrar</strong></p>
+            <p>Pesquisar e organizar</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="right-panel">
+      <div class="form-card">
+        
+        <!-- TAB SWITCHER -->
+        <div class="tab-switcher">
+          <button class="tab-btn active" data-tab="warnings">Avisos</button>
+          <button class="tab-btn" data-tab="users">Utilizadores</button>
+          <button class="tab-btn" data-tab="helpers">Candidaturas a helper</button>
+        </div>
+
+        <!-- WARNINGS TAB -->
+        <div id="warningsTab" class="tab-content active">
+          <div class="backoffice-header">
+            <h2>Manage Avisos</h2>
+            <div class="filter-controls">
+              <label for="boLevelFilter">Filtrar por nível:</label>
+              <select id="boLevelFilter">
+                <option value="">Todos os níveis</option>
+                <option value="1">Crítico</option>
+                <option value="2">Alto</option>
+                <option value="3">Médio</option>
+                <option value="4">Baixo</option>
+              </select>
+            </div>
+          </div>
+          <div id="backofficeWarnings" class="backoffice-list">
+            <p class="loading">A carregar avisos...</p>
+          </div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div id="usersTab" class="tab-content">
+          <div class="backoffice-header">
+            <h2>Manage Utilizadores</h2>
+            <div class="filter-controls">
+              <label for="userTypeFilter">Filtrar por tipo:</label>
+              <select id="userTypeFilter">
+                <option value="">Todos</option>
+                <option value="member">Membro</option>
+                <option value="helper">Helper</option>
+              </select>
+            </div>
+          </div>
+          <div id="usersList" class="backoffice-list">
+            <p class="loading">A carregar utilizadores...</p>
+          </div>
+        </div>
+
+        <!-- HELPER APPLICATIONS TAB -->
+        <div id="helpersTab" class="tab-content">
+          <div class="backoffice-header">
+            <h2>Candidaturas a helper</h2>
+          </div>
+          <div id="helperApplicationsList" class="backoffice-list">
+            <p class="loading">A carregar candidaturas a helper...</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Editar aviso Modal -->
+  <div id="editModal" class="modal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Editar aviso</h2>
+        <button class="modal-close" id="closeEditModal">✕</button>
+      </div>
+      <form id="editForm" novalidate>
+        <div class="field">
+          <label for="editName">Nome</label>
+          <input id="editName" type="text" required />
+        </div>
+        <div class="field">
+          <label for="editDescription">Descrição</label>
+          <textarea id="editDescription" required style="min-height: 100px;"></textarea>
+        </div>
+        <div class="field">
+          <label for="editLevel">Nível</label>
+          <select id="editLevel" required>
+            <option value="1">Crítico</option>
+            <option value="2">Alto</option>
+            <option value="3">Médio</option>
+            <option value="4">Baixo</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:16px;">
+          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="button" class="btn-secondary" id="cancelEdit">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Editar User Modal -->
+  <div id="editUserModal" class="modal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Editar User</h2>
+        <button class="modal-close" id="closeEditUserModal">✕</button>
+      </div>
+      <form id="editUserForm" novalidate>
+        <div class="field">
+          <label for="editUserName">Nome</label>
+          <input id="editUserName" type="text" disabled />
+        </div>
+        <div class="field">
+          <label for="editUserEmail">Email</label>
+          <input id="editUserEmail" type="email" disabled />
+        </div>
+        <div class="field">
+          <label for="editUserOrg">Organização</label>
+          <input id="editUserOrg" type="text" disabled />
+        </div>
+        <div class="field">
+          <label for="editUserStatus">Estado</label>
+          <select id="editUserStatus" required>
+            <option value="1">Membro</option>
+            <option value="2">Helper</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:16px;">
+          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="button" class="btn-secondary" id="cancelEditUser">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth JS -->
+  <script src="JS/auth.js" defer></script>
+  
+  <!-- Supabase UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  
+  <!-- BD connection -->
+  <script src="JS/bdconnection.js" defer></script>
+  
+  <!-- Backoffice handler -->
+  <script src="JS/backoffice.js" defer></script>
+  
+  <!-- Site script -->
+  <script src="JS/script.js" defer></script>
+</body>
+</html>
